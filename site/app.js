@@ -33,10 +33,10 @@ let railBusy = false, railAt = 0; setInterval(async () => { if (document.hidden 
 
 /* ---- first page ---- */
 // the two eyes in the big name follow the pointer
-if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) { let due = 0; addEventListener('pointermove', e => { if (due) return; due = requestAnimationFrame(() => { due = 0; $$('.wordmark .eye').forEach(o => { const r = o.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, far = Math.hypot(x, y) || 1, go = Math.min(1, far / r.width) * r.width * .17; o.firstChild.style.transform = `translate(${x / far * go}px,${y / far * go}px)`; }); }); }, { passive: true }); }
 function home() {
   document.title = 'Whooz'; const me = turn;
-  app.innerHTML = `<section class="hero"><b class="wordmark" aria-hidden="true">wh<span class="eye"><i></i></span><span class="eye"><i></i></span>z</b><h1>hidden dev. visible bags.</h1><p>Launch on pump.fun from a fresh wallet, funded with shielded ZEC.</p><div class="row"><a class="btn big" href="#/launch">Launch a coin</a><a class="btn big alt" href="#/docs/privacy">What is private</a></div>${sticker(scribble())}</section>
+  const brandLogo = document.querySelector('.home img.mark')?.getAttribute('src');
+  app.innerHTML = `<section class="hero"><div style="display:grid;justify-items:center;gap:16px">${brandLogo ? `<img src="${esc(brandLogo)}" alt="" width="112" height="112" style="width:clamp(72px,12vw,112px);height:auto;border-radius:22px">` : ""}<b class="wordmark" style="font-size:clamp(52px,12vw,140px);letter-spacing:-.06em">ANOOZ</b></div><h1>hidden dev. visible bags.</h1><p>Launch on pump.fun from a fresh wallet, funded with shielded ZEC.</p><div class="row"><a class="btn big" href="#/launch">Launch a coin</a><a class="btn big alt" href="#/docs/privacy">What is private</a></div>${sticker(scribble())}</section>
 <section class="shelf" id="wall" hidden><h2>launched on whooz</h2><div class="wallg" id="g-ours"></div></section>
 <section class="shelf"><h2>the name stays hidden. the bag does not.</h2><div class="feats">
 <a class="feat" href="#/launch"><em>Launch</em><h3>a fresh wallet is the creator, not yours</h3><div class="fv"><span class="ln"><b>Creator</b><i>7yjh…y9Lc</i></span><span class="ln"><b>Your main wallet</b><u></u></span></div></a>
