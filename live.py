@@ -4,7 +4,7 @@ from urllib.request import urlopen
 from pathlib import Path
 import json,re,webbrowser
 from urllib.parse import urlsplit
-page=Path(__file__).with_name('Whooz.html').read_bytes()
+page=Path(__file__).with_name('index.html').read_bytes()
 mint=r'[1-9A-HJ-NP-Za-km-z]{32,44}'
 allowed=rf'prices|pulse|launches|list\?list=(trending|volume|organic)&w=(5m|1h|6h|24h)|search\?q=[^&#\s]{{1,512}}|(?:token|dev)/{mint}|trades/{mint}(?:\?pool={mint})?|candles/{mint}\?tf=(15s|1m|5m|15m|1h|4h|1d)(?:&pool={mint})?'
 class Preview(BaseHTTPRequestHandler):

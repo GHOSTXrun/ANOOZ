@@ -40,4 +40,4 @@ data={f.stem:json.loads(f.read_bytes()) for f in D.glob('*.json')}
 icons={f.name:uri(f.read_bytes(),'image/webp') for f in D.glob('*.webp')}
 js='const db='+dump(data)+',icons='+dump(icons)+';'+(R/'preview.js').read_text(encoding='utf8')
 html=html.replace('<script type="module" src="/app.js"></script>','<script>'+js+'</script><script type="importmap">'+dump({'imports':mods})+'</script><script type="module">import "whooz/app.js"; import "whooz/preview-wallet.js"</script>')
-(R/'Whooz.html').write_text(html,encoding='utf8')
+(R/'index.html').write_text(html,encoding='utf8')
