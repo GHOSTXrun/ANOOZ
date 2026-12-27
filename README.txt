@@ -23,3 +23,5 @@ data/ 为公开 JSON 和部分 WebP 图标。
 build.py 与 preview.js 用于生成只读版。修改后运行 python build.py 可重新生成 Whooz.html。预览禁用了钱包模块、会话恢复及提交请求。
 live.py 为本地只读服务。
 不含服务器源码、数据库、私有配置、登录后数据或第三方外链站点。原有版权及许可归各权利人所有。
+
+品牌插画存放在 brand/。离线预览请下载整个仓库，并将 brand/ 与 Whooz.html 放在同一目录。

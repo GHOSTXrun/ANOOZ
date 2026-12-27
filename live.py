@@ -11,6 +11,8 @@ class Preview(BaseHTTPRequestHandler):
  def do_GET(self):
   if self.headers.get('Host')!=host:return self.send_error(403)
   if self.path in ('/','/?live'):return self.reply(page,'text/html; charset=utf-8')
+  if self.path in ('/brand/hero.png', '/brand/launch.png', '/brand/search.png'):
+   return self.reply((Path(__file__).parent / self.path[1:]).read_bytes(), 'image/png')
   if not self.path.startswith('/api/') or not re.fullmatch(allowed,self.path[5:]):return self.send_error(404)
   try:
    with urlopen('https://whooz.fun'+self.path,timeout=9) as r:
