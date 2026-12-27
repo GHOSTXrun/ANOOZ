@@ -20,7 +20,7 @@ ANOOZ 只读预览
 文件
 site/ 为原站公开发布的 17 个前端文件，保留原始内容，包含钱包相关代码。原始 index.html 使用网站根路径，直接双击请用外层 Whooz.html。
 data/ 为公开 JSON 和部分 WebP 图标。
-build.py 与 preview.js 用于生成只读版。修改后运行 python build.py 可重新生成 Whooz.html。预览禁用了钱包模块、会话恢复及提交请求。
+build.py 与 preview.js 用于生成只读版。修改后运行 python build.py 可重新生成 Whooz.html。预览可通过 Wallet Standard 连接 Solana 钱包并显示公开地址。预览不请求签名，提交请求和交易保持停用。底栏以 SOL/ZEC 价格请求判断行情在线状态；接口不可用时使用离线快照。
 live.py 为本地只读服务。
 不含服务器源码、数据库、私有配置、登录后数据或第三方外链站点。原有版权及许可归各权利人所有。
 

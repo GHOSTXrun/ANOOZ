@@ -27,15 +27,17 @@ for f in S.glob('*.js'):
  s=read(f.name)
  if f.name in ['app.js','vault.js','launch.js','docs.js','ui.js']:
   s=s.replace('Whooz','ANOOZ').replace('launched on whooz','launched on ANOOZ')
- if f.name in ['connect.js','keys.js']:s='export {}'
- s=s.replace("from '/","from 'whooz/").replace('await V.resume();','').replace("ok ? 'Live' : 'Trying again'","window.previewStatus")
+ if f.name == 'app.js':s=s.replace("const me = () => { const b = $('#me'), w = V.active()","const me = () => { if ($('#me').dataset.previewConnected) return; const b = $('#me'), w = V.active()")
+ if f.name == 'keys.js':s='export {}'
+ s=s.replace("from '/","from 'whooz/").replace('await V.resume();','').replace("ok ? 'Live' : 'Trying again'","window.previewStatus").replace("l.className = ok ? 'ok' : 'no'","l.className = window.previewOnline ? 'ok' : 'no'")
  s=s.replace('export function start() {',"""export function start() { return toast('只读预览，钱包连接和签名已停用'); """)
  s=s.replace('fetch(\'/api/\' + p','window.previewFetch(\'/api/\' + p')
  s=s.replace('localization: { priceFormatter:',"localization: { locale: 'en-US', priceFormatter:")
  s=s.replace('esc(t.icon)','esc(window.previewIcon(t.icon))')
  mods['whooz/'+f.name]=uri(s.encode(),'text/javascript')
+mods['whooz/preview-wallet.js']=uri((R/'preview-wallet.js').read_bytes(),'text/javascript')
 data={f.stem:json.loads(f.read_bytes()) for f in D.glob('*.json')}
 icons={f.name:uri(f.read_bytes(),'image/webp') for f in D.glob('*.webp')}
 js='const db='+dump(data)+',icons='+dump(icons)+';'+(R/'preview.js').read_text(encoding='utf8')
-html=html.replace('<script type="module" src="/app.js"></script>','<script>'+js+'</script><script type="importmap">'+dump({'imports':mods})+'</script><script type="module">import "whooz/app.js"</script>')
+html=html.replace('<script type="module" src="/app.js"></script>','<script>'+js+'</script><script type="importmap">'+dump({'imports':mods})+'</script><script type="module">import "whooz/app.js"; import "whooz/preview-wallet.js"</script>')
 (R/'Whooz.html').write_text(html,encoding='utf8')
