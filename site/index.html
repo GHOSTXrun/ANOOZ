@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Whooz</title>
+<meta name="description" content="Launch a coin on pump.fun from a fresh wallet, funded with shielded ZEC. Hidden dev, visible bags.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08080a">
+<script src="/theme.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Whooz">
+<meta property="og:title" content="Whooz: hidden dev, visible bags">
+<meta property="og:description" content="Launch on pump.fun from a fresh wallet, funded with shielded ZEC.">
+<meta property="og:image" content="https://whooz.fun/og.png">
+<meta name="twitter:site" content="@whoozfun">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg">
+<link rel="preload" href="/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="home" href="#/" aria-label="Whooz, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="24" class="m1"/><path d="M12 56h76v14a18 18 0 0 1-18 18H30a18 18 0 0 1-18-18z" class="m2"/><path d="M23 74c7-15 12-11 10-1s9 9 14-5 8-3 6 3 8 7 13-3 7-3 9 1" class="m3"/><g class="m2"><circle cx="32" cy="33" r="17"/><circle cx="68" cy="33" r="17"/></g><g class="look" class="m4"><circle cx="38" cy="35" r="8.5"/><circle cx="74" cy="35" r="8.5"/></g></svg><b>whooz</b></a>
+  <nav class="main" aria-label="Main"><a data-k="coins" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg><span>Coins</span></a><a data-k="trending" href="#/trending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg><span>Trending</span></a><a data-k="launch" href="#/launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Launch</span></a><a data-k="wallets" href="#/wallets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><path d="M4 7v10a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><path d="M16 14h.01"/></svg><span>Wallets</span></a><a data-k="docs" href="#/docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg><span>Docs</span></a></nav>
+  <button id="find" class="ghost" data-act="find"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search for coins</span><kbd aria-hidden="true">/</kbd></button>
+  <button id="theme" class="sq" data-act="theme" aria-label="Dark mode" aria-pressed="false" title="Light or dark"><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button>
+  <a id="x" class="sq" href="https://x.com/whoozfun" target="_blank" rel="noopener noreferrer" aria-label="Whooz on X" title="Whooz on X"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg></a>
+  <button id="me" class="btn" data-act="me">Connect wallet</button>
+</header>
+<aside id="rail" aria-label="Coins"></aside>
+<main id="app"></main>
+<footer><span id="live"><i></i><span>Connecting</span></span><span class="say">Trades are public. New coins often go to zero. Not investment advice.</span><span id="px"></span></footer>
+<div id="toasts" role="status"></div>
+<dialog id="dlg"></dialog>
+<script src="/charts.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
