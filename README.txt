@@ -1,4 +1,6 @@
-Whooz 前端存档 | https://whooz.fun/#/
+ANOOZ 只读预览
+
+原始 Whooz 前端存档来源 | https://whooz.fun/#/
 
 解压后双击 Whooz.html，使用较新版 Chrome 或 Edge 打开。可直接离线浏览，文件内已嵌入预览所需的脚本、字体和数据。点击外部链接仍会离开预览。请勿在存档中输入助记词、私钥或使用真实资金。
 

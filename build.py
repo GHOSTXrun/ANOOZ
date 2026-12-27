@@ -7,6 +7,15 @@ def uri(b,m):return 'data:'+m+';base64,'+base64.b64encode(b).decode()
 def read(n):return (S/n).read_text(encoding='utf8')
 def dump(v):return json.dumps(v,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 html=read('index.html')
+logo=uri((R/'anooz-logo.png').read_bytes(),'image/png')
+home=f'<a class="home" href="#/" aria-label="ANOOZ, home"><img class="mark" src="{logo}" alt="" width="32" height="32" style="border-radius:8px"><b>ANOOZ</b></a>'
+html=re.sub(r'<a class="home" href="#/" aria-label="Whooz, home">.*?</a>',lambda _:home,html)
+html=re.sub(r'(<link rel="icon" href=")[^"]+(">)',lambda m:m[1]+logo+m[2],html)
+html=re.sub(r'<a id="x"[^>]*>.*?</a>\s*','',html)
+html=re.sub(r'<meta name="twitter:site"[^>]*>\r?\n','',html)
+html=re.sub(r'(<meta property="og:image" content=")[^"]+(">)',r'\g<1>https://ghostxrun.github.io/ANOOZ/anooz-logo.png\2',html)
+html=html.replace('Whooz: hidden dev, visible bags','ANOOZ').replace('Whooz','ANOOZ')
+html=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]+(">)',r'\g<1>ANOOZ read-only token dashboard and market snapshot.\2',html)
 css=read('style.css')
 for f in S.glob('*.woff2'):css=css.replace('/'+f.name,uri(f.read_bytes(),'font/woff2'))
 html=html.replace('<link rel="stylesheet" href="/style.css">','<style>'+css+'</style>').replace('/logo.svg',uri((S/'logo.svg').read_bytes(),'image/svg+xml')).replace('https://whooz.fun/og.png','og.png')
@@ -16,6 +25,8 @@ mods={}
 for f in S.glob('*.js'):
  if f.name in ['charts.js','theme.js']:continue
  s=read(f.name)
+ if f.name in ['app.js','vault.js','launch.js','docs.js','ui.js']:
+  s=s.replace('Whooz','ANOOZ').replace('launched on whooz','launched on ANOOZ')
  if f.name in ['connect.js','keys.js']:s='export {}'
  s=s.replace("from '/","from 'whooz/").replace('await V.resume();','').replace("ok ? 'Live' : 'Trying again'","window.previewStatus")
  s=s.replace('export function start() {',"""export function start() { return toast('只读预览，钱包连接和签名已停用'); """)
